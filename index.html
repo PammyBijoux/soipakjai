@@ -6,230 +6,226 @@
 <meta name="theme-color" content="#FFF4EC">
 <title>ซอยพักใจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-  :root{
-    /* ธีม 3 พระอาทิตย์ตก: ครีมพีช + คอรัล + ม่วงพลัม */
-    --night:#FFF4EC; --night2:#FFFFFF; --line:#F1D5C8; --text:#3B2340; --muted:#7A5D6E; --lantern:#D64B3C;
-    --wood:#FCE9DC; --wood2:#FFFFFF; --wood3:#FFF7F2; --woodline:#EBC9B9; --amber:#D64B3C; --woodmuted:#7A5D6E;
-    --paper:#FFFFFF; --ink:#3B2340; --red:#C2412F; --peach:#FFE3D8;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#FFF4EC}
-  body{font-family:Prompt,sans-serif;color:var(--text);-webkit-tap-highlight-color:transparent}
-  button,textarea{font-family:inherit}
-  h1,h2,h3,.display{font-family:Prompt,sans-serif;font-weight:500}
-  .app{max-width:440px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;position:relative;padding-top:env(safe-area-inset-top)}
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-  .screen{display:none;flex:1;flex-direction:column;min-height:100vh;min-height:100dvh}
-  .screen.on{display:flex}
-  .night{background:var(--night)}
-  .wood{background:var(--wood)}
-  .scroll{flex:1;overflow-y:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px}
-  .topbar{display:flex;align-items:center;gap:8px;padding:12px 16px 0}
-  .iconbtn{width:44px;height:44px;border-radius:22px;border:none;background:#FFFFFF;color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
-  .card{border-radius:22px;padding:16px;box-shadow:0 2px 0 #F1D5C8}
-  .btn{min-height:52px;border-radius:18px;border:none;font-family:Prompt,sans-serif;font-size:17px;font-weight:500;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
-  .btn:disabled{opacity:.5;cursor:default}
-  .btn-lantern{background:var(--lantern);color:#fff}
-  .btn-amber{background:var(--amber);color:#fff}
-  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--amber)}
-  .chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #EBC9B9;background:transparent;color:var(--text);font-size:15px;cursor:pointer}
-  .chip.on{background:var(--amber);border-color:var(--amber);color:#fff}
-  .mood{flex:1;min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--night2);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-size:12px;padding:6px 0}
-  .mood.on{border:2px solid var(--lantern);background:#FFE3D8}
-  .dot{width:18px;height:18px;border-radius:9px}
-  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .house{border-radius:18px;box-shadow:0 2px 0 #F1D5C8;background:var(--night2);padding:12px;display:flex;flex-direction:column;gap:6px;position:relative}
-  .soon{position:absolute;top:10px;right:10px;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:1px 8px}
+  /* ซอยพักใจ v2 · ธีมพระอาทิตย์ตก + ภาพวาดตัวละคร */
+  :root{--bg:#FFF4EC;--card:#FFFDFB;--ink:#3B2340;--muted:#7A5D6E;--coral:#D64B3C;--coral2:#C2412F;--peach:#FFE3D8;--line:#F3D9CC;--wood:#A86B45}
+  *{box-sizing:border-box;min-width:0}
+  html,body{margin:0;background:var(--bg)}
+  body{font-family:Prompt,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;font-size:16px}
+  button,textarea{font-family:inherit;color:inherit}
+  h1,h2,h3{font-weight:500;margin:0}
+  .app{max-width:460px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative;padding-top:env(safe-area-inset-top)}
+  .screen{display:none;padding-bottom:96px}
+  .screen.on{display:block}
+  .pad{padding:0 18px}
+  .card{background:var(--card);border-radius:24px;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(214,75,60,.07);border:1px solid #FBE6DC}
+  .btn{min-height:54px;border-radius:28px;border:none;font-size:18px;font-weight:500;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--coral);color:#fff;box-shadow:0 4px 0 #B23A2D}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #B23A2D}
+  .btn:disabled{opacity:.55}
+  .btn-soft{background:var(--card);color:var(--ink);border:1.5px solid #F1C9B9;box-shadow:none;font-size:15px;min-height:50px}
   .muted{color:var(--muted)}
-  .nav{height:68px;flex-shrink:0;background:#FFFFFF;border-top:1px solid #F1D5C8;display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
-  .nav button{background:none;border:none;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;min-height:48px;cursor:pointer}
-  .nav button.on{color:var(--lantern)}
-  textarea{width:100%;border-radius:14px;border:1px solid var(--woodline);background:var(--wood3);color:var(--text);padding:12px;font-size:16px;resize:none}
-  label{display:block;font-size:14px;color:var(--woodmuted);margin-bottom:6px}
-  .paper{background:var(--paper);color:var(--ink);border-radius:24px;padding:20px;border:2px solid #FFC2B4}
-  .level{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:10px}
-  ul.tips{margin:0;padding-left:20px;line-height:1.7;font-size:15px}
-  .footer-note{font-size:12px;color:#7A5D6E;text-align:center;line-height:1.6}
-  /* shaking */
-  .shake-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;text-align:center}
-  .tube{animation:shake .18s ease-in-out infinite alternate;transform-origin:50% 90%}
-  @keyframes shake{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-  .stick-drop{animation:drop .7s ease-out forwards}
-  @keyframes drop{from{transform:translateY(-60px) rotate(-20deg);opacity:0}to{transform:translateY(0) rotate(8deg);opacity:1}}
-  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--text);color:var(--night);padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
+  .pill{display:inline-block;font-size:13px;font-weight:500;padding:4px 12px;border-radius:14px}
+  .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20;max-width:90%;text-align:center}
   .toast.on{opacity:1}
-  .coll-item{display:flex;gap:12px;align-items:center;background:var(--night2);border-radius:16px;padding:12px;border:none;color:var(--text);text-align:left;width:100%;cursor:pointer}
-  .num{width:48px;height:48px;border-radius:12px;background:var(--peach);color:var(--red);font-family:Prompt,sans-serif;font-size:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
 
-<!-- ========== หน้าซอย ========== -->
-<section class="screen night on" id="s-home">
-  <div class="scroll">
-    <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D64B3C" stroke-width="1.8" aria-hidden="true"><path d="M12 2v3M8 5h8l-1 3H9L8 5zM9 8c-2 2-2 8 0 10h6c2-2 2-8 0-10M10 18v3h4v-3"/></svg>
-      <span class="display" style="font-size:22px;color:var(--lantern);font-weight:600">ซอยพักใจ</span>
-    </div>
+<!-- ======== หน้าซอย ======== -->
+<style>
+  .hero{position:relative;height:200px;background:url(img/bg-soi.webp) center top/auto 100% no-repeat;display:flex;justify-content:center;align-items:flex-start;padding-top:34px}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,var(--bg))}
+  .sign{position:relative;z-index:1;background:#FFF6EA;border:3px solid #C98B5E;border-radius:22px;padding:6px 26px 8px;font-size:34px;font-weight:600;color:var(--coral2);box-shadow:0 4px 0 #E8C2A4;transform:rotate(-2deg)}
+  .sign::before,.sign::after{content:"";position:absolute;top:-26px;width:3px;height:26px;background:#C98B5E}
+  .sign::before{left:28px}.sign::after{right:28px}
+  .moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .mood{background:var(--card);border:1.5px solid #FBE6DC;border-radius:20px;padding:10px 0 8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;cursor:pointer;min-height:84px;box-shadow:0 1px 0 var(--line)}
+  .mood.on{border-color:var(--coral);background:#FFE9E1}
+  .feat-img{width:100%;aspect-ratio:3/1;object-fit:cover;object-position:center;display:block;border-radius:24px 24px 0 0;background:#FFF1E6}
+  .houses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .house{overflow:hidden;position:relative;cursor:default}
+  .house img{width:100%;height:110px;object-fit:cover;object-position:22% 60%;display:block;background:#FFF1E6}
+  .soon{position:absolute;top:8px;right:8px;font-size:11px;background:rgba(255,253,251,.92);border:1px solid #F1C9B9;color:var(--muted);border-radius:10px;padding:1px 8px}
+</style>
+<section class="screen on" id="s-home">
+  <div class="hero"><div class="sign">ซอยพักใจ</div></div>
+  <div class="pad" style="display:flex;flex-direction:column;gap:16px;margin-top:-18px;position:relative">
     <div>
-      <div class="muted" style="font-size:14px" id="greet">สวัสดีจ้า</div>
-      <h1 style="margin:2px 0 0;font-size:26px;line-height:1.3">วันนี้ใจเป็นยังไงบ้าง?</h1>
+      <div class="muted" style="font-size:15px" id="greet">สวัสดีจ้า</div>
+      <h1 style="font-size:27px;line-height:1.3">วันนี้ใจเป็นยังไงบ้าง?</h1>
     </div>
-    <div style="display:flex;gap:6px" id="moods"></div>
+    <div class="moods" id="moods"></div>
 
-    <div class="card" style="background:var(--night2);border:1px solid #F1D5C8">
-      <div class="level" style="background:var(--lantern);color:#fff" id="moodTag">แนะนำสำหรับวันนี้</div>
-      <div style="display:flex;gap:14px;align-items:center;margin-top:12px">
-        <div style="width:76px;height:76px;border-radius:16px;background:#FFE3D8;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-          <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="#D64B3C" stroke-width="2" aria-hidden="true"><path d="M4 22L24 6l20 16M10 18v24h28V18M20 42V30h8v12M14 24h6v5h-6zM28 24h6v5h-6z"/></svg>
-        </div>
-        <div>
-          <h2 style="margin:0;font-size:19px">บ้านยายเรือน</h2>
-          <div class="muted" style="font-size:13px;margin-top:2px">เซียมซี · ฤกษ์ · สีมงคล</div>
-          <div style="font-size:14px;margin-top:6px;line-height:1.5" id="yaiLine">"ใจเย็น ๆ หลานเอ๋ย มานั่งคุยกับยายก่อน"</div>
-        </div>
-      </div>
-      <button class="btn btn-lantern" style="margin-top:14px" onclick="go('house')">แวะบ้านยาย</button>
-    </div>
-
-    <h2 style="margin:0;font-size:18px">บ้านในซอย</h2>
-    <div class="grid2" id="houses"></div>
-  </div>
-  <nav class="nav">
-    <button class="on" onclick="go('home')" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/></svg>ซอย</button>
-    <button onclick="go('coll')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="11" height="16" rx="2"/><path d="M18 6v14H8"/></svg>ใบที่เก็บไว้</button>
-  </nav>
-</section>
-
-<!-- ========== บ้านยายเรือน ========== -->
-<section class="screen wood" id="s-house">
-  <div class="topbar">
-    <button class="iconbtn" aria-label="กลับไปหน้าซอย" onclick="go('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <span style="font-size:14px;color:var(--woodmuted)">ซอยพักใจ · บ้านเลขที่ 5</span>
-  </div>
-  <div class="scroll">
-    <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px">
-      <div style="width:92px;height:92px;border-radius:46px;background:#FFE3D8;border:3px solid #FFC2B4;display:flex;align-items:center;justify-content:center">
-        <svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="#D64B3C" stroke-width="1.8" aria-hidden="true"><circle cx="24" cy="20" r="9"/><path d="M15 16c2-6 16-6 18 0M10 44c2-8 7-12 14-12s12 4 14 12M20 20h1M27 20h1M21 25c2 1.5 4 1.5 6 0"/></svg>
-      </div>
-      <h1 style="margin:4px 0 0;font-size:26px">ยายเรือน</h1>
-      <div style="font-size:14px;color:var(--woodmuted)">ยายใจดีสายมูโบราณ · เซียมซี ฤกษ์ สีมงคล</div>
-    </div>
-    <div class="card" style="background:var(--wood2);font-size:15px;line-height:1.65" id="yaiGreet"></div>
-
-    <div id="askBox">
-      <h2 style="margin:0 0 8px;font-size:16px">อยากถามยายเรื่องอะไร</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:8px" id="topics"></div>
-      <div class="card" id="topicNote" style="display:none;background:var(--wood3);margin-top:16px;font-size:15px;line-height:1.6"></div>
-      <div id="askInputs">
-      <div style="margin-top:16px">
-        <label for="q">เล่าให้ยายฟัง (ไม่ใส่ก็ได้)</label>
-        <textarea id="q" rows="3" placeholder="เช่น งานช่วงนี้หนักมาก ไม่รู้จะไปต่อหรือพอแค่นี้"></textarea>
-      </div>
-      <div style="display:flex;align-items:center;gap:12px;background:var(--wood3);border-radius:16px;padding:12px;margin-top:16px">
-        <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#D64B3C" stroke-width="2" aria-hidden="true"><path d="M14 18h20l-3 26H17zM18 18l-2-12M22 18V4M26 18l1-13M30 18l3-11"/></svg>
-        <div style="font-size:13px;color:var(--woodmuted);line-height:1.5">ตั้งจิตให้สงบ นึกถึงเรื่องที่อยากถาม แล้วกดเขย่ากระบอกเซียมซี (เรื่องละ 1 ครั้งต่อวัน)</div>
-      </div>
+    <div class="card" style="position:relative">
+      <img class="feat-img" src="img/yai.webp" alt="ยายเรือนนั่งเท้าคางยิ้ม ข้างถ้วยชาและแมว">
+      <span class="pill" id="moodTag" style="position:absolute;top:12px;left:12px;background:var(--coral);color:#fff">แนะนำสำหรับวันนี้</span>
+      <div style="padding:12px 18px 18px">
+        <h2 style="font-size:23px">บ้านยายเรือน</h2>
+        <div class="muted" style="font-size:14px">เซียมซี · ฤกษ์ · สีมงคล</div>
+        <div style="margin:10px 0 14px;background:#FFF1EA;border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.55" id="yaiLine"></div>
+        <button class="btn" onclick="go('house')">แวะบ้านยาย <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
 
-    <div id="doneBox" style="display:none">
-      <div class="card" style="background:var(--wood3);text-align:center;line-height:1.6">
-        <div class="display" style="font-size:18px;color:#D64B3C">วันนี้ถามยายครบทุกเรื่องแล้วนะ</div>
-        <div style="font-size:14px;color:var(--woodmuted);margin-top:4px">กดเรื่องด้านบนเพื่อดูใบของวันนี้ได้<br>พรุ่งนี้ค่อยมาหายายใหม่</div>
-      </div>
-    </div>
-  </div>
-  <div style="padding:12px 20px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--wood2)">
-    <button class="btn btn-amber" id="shakeBtn" onclick="startShake()">เขย่าเซียมซี</button>
-    <button class="btn btn-amber" id="todayBtn" style="display:none" onclick="showResult(state.draws.byTopic[state.topic], state.topic)">ดูใบเรื่องนี้ของวันนี้</button>
+    <h2 style="font-size:20px;margin-top:4px">บ้านในซอย</h2>
+    <div class="houses" id="houses"></div>
   </div>
 </section>
 
-<!-- ========== กำลังเขย่า ========== -->
-<section class="screen wood" id="s-shake">
-  <div class="shake-wrap">
-    <div id="tubeBox">
-      <svg class="tube" width="130" height="170" viewBox="0 0 130 170" aria-hidden="true">
-        <g stroke="#D64B3C" stroke-width="3" fill="none" stroke-linecap="round">
-          <path d="M45 30l-6-26M55 30l-2-28M65 30V0M75 30l2-27M85 30l5-25"/>
-        </g>
-        <path d="M30 30h70l-8 135H38z" fill="#FF8C7A" stroke="#D64B3C" stroke-width="3"/>
-        <path d="M34 60h62M36 130h58" stroke="#D64B3C" stroke-width="2"/>
-        <text x="65" y="102" text-anchor="middle" font-family="Prompt" font-size="22" fill="#FFFFFF">ซี</text>
-      </svg>
+<!-- ======== บ้านยายเรือน ======== -->
+<style>
+  .topbar{position:absolute;top:10px;left:12px;z-index:3}
+  .back{width:46px;height:46px;border-radius:23px;border:none;background:rgba(255,253,251,.95);box-shadow:0 2px 8px rgba(59,35,64,.12);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .bigimg{width:100%;aspect-ratio:3/1;object-fit:cover;display:block}
+  .bubble{background:var(--card);border-radius:20px;padding:12px 16px;font-size:15px;line-height:1.6;box-shadow:0 1px 0 var(--line);border:1px solid #FBE6DC}
+  .topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .topic{min-height:50px;border-radius:25px;border:1.5px solid #F1C9B9;background:var(--card);display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;cursor:pointer}
+  .topic.on{background:var(--coral);border-color:var(--coral);color:#fff}
+  .qs{display:flex;flex-direction:column;gap:8px}
+  .q{min-height:52px;border-radius:18px;border:1.5px solid #FBE6DC;background:var(--card);display:flex;align-items:center;gap:12px;padding:0 16px;text-align:left;font-size:15px;cursor:pointer}
+  .q.on{border-color:var(--coral);background:#FFF0EA}
+  .q .r{width:20px;height:20px;border-radius:10px;border:2px solid #E5B6A5;flex-shrink:0}
+  .q.on .r{border:6px solid var(--coral)}
+  textarea{width:100%;border-radius:16px;border:1.5px solid #F1C9B9;background:var(--card);padding:12px;font-size:16px;resize:none}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,244,236,0),var(--bg) 30%);max-width:460px;margin:0 auto}
+</style>
+<section class="screen" id="s-house">
+  <div style="position:relative">
+    <div class="topbar"><button class="back" aria-label="กลับไปหน้าซอย" onclick="go('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2340" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+    <img class="bigimg" src="img/yai.webp" alt="ยายเรือน" style="background:#FFF1E6">
+  </div>
+  <div class="pad" style="display:flex;flex-direction:column;gap:14px;margin-top:8px">
+    <div style="text-align:center">
+      <h1 style="font-size:28px">ยายเรือน</h1>
+      <div class="muted" style="font-size:14px">ยายใจดีสายมูโบราณ · เซียมซี ฤกษ์ สีมงคล</div>
     </div>
-    <div id="stickBox" style="display:none">
-      <svg class="stick-drop" width="200" height="60" viewBox="0 0 200 60" aria-hidden="true">
-        <rect x="10" y="22" width="180" height="16" rx="8" fill="#FFD9B8" stroke="#D64B3C" stroke-width="2"/>
-        <text x="100" y="35" text-anchor="middle" font-family="Prompt" font-size="13" fill="#C2412F" id="stickNum"></text>
-      </svg>
+    <div class="bubble" id="yaiGreet"></div>
+    <h2 style="font-size:17px">อยากถามยายเรื่องอะไร</h2>
+    <div class="topics" id="topics"></div>
+    <div class="bubble" id="topicNote" style="display:none;background:#FFF0EA"></div>
+    <div id="askInputs" style="display:flex;flex-direction:column;gap:10px">
+      <h2 style="font-size:16px">เลือกคำถาม <span style="color:var(--coral)" id="qTopic"></span></h2>
+      <div class="qs" id="qs"></div>
+      <textarea id="q" rows="3" placeholder="เล่าให้ยายฟังได้เลย เช่น งานช่วงนี้หนักมาก ไม่รู้จะไปต่อดีไหม" style="display:none"></textarea>
+      <div class="muted" style="font-size:13px;display:flex;gap:8px;align-items:center"><svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="#D64B3C" stroke-width="2.4" aria-hidden="true"><path d="M14 18h20l-3 26H17zM18 18l-2-12M22 18V4M26 18l1-13M30 18l3-11"/></svg>ตั้งจิตให้สงบ แล้วเขย่าเซียมซี (เรื่องละ 1 ครั้งต่อวัน)</div>
     </div>
-    <div class="display" style="font-size:20px;color:#D64B3C" id="shakeText">ตั้งจิตให้สงบ...</div>
+    <div class="bubble" id="doneBox" style="display:none;text-align:center">
+      <div style="font-size:18px;font-weight:500;color:var(--coral)">วันนี้ถามยายครบทุกเรื่องแล้วนะ</div>
+      <div class="muted" style="font-size:14px">กดเรื่องด้านบนเพื่อดูใบของวันนี้ พรุ่งนี้ค่อยมาหายายใหม่</div>
+    </div>
+    <div style="height:70px"></div>
+  </div>
+  <div class="dock" id="houseDock">
+    <button class="btn" id="shakeBtn" onclick="startShake()">เขย่าเซียมซี</button>
+    <button class="btn" id="todayBtn" style="display:none" onclick="showResult(state.draws.byTopic[state.topic].n, state.topic, state.draws.byTopic[state.topic].q)">ดูใบเรื่องนี้ของวันนี้</button>
   </div>
 </section>
 
-<!-- ========== ผลเซียมซี ========== -->
-<section class="screen wood" id="s-result">
-  <div class="topbar" style="justify-content:space-between">
-    <button class="iconbtn" aria-label="กลับไปหน้าซอย" onclick="go('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <span style="font-size:14px;color:var(--woodmuted)" id="rTopic"></span>
-    <span style="width:44px"></span>
+<!-- ======== เขย่า ======== -->
+<style>
+  .shake{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:24px}
+  .tube{animation:sh .18s ease-in-out infinite alternate;transform-origin:50% 90%}
+  @keyframes sh{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+  .drop{animation:dr .7s ease-out forwards}
+  @keyframes dr{from{transform:translateY(-60px) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+</style>
+<section class="screen" id="s-shake">
+  <div class="shake">
+    <img src="img/yai.webp" alt="" style="width:100%;max-width:420px;aspect-ratio:3/1;object-fit:cover">
+    <div id="tubeBox"><svg class="tube" width="120" height="160" viewBox="0 0 130 170" aria-hidden="true"><g stroke="#C98B5E" stroke-width="4" stroke-linecap="round"><path d="M45 30l-6-26M55 30l-2-28M65 30V0M75 30l2-27M85 30l5-25"/></g><path d="M30 30h70l-8 135H38z" fill="#D64B3C" stroke="#B23A2D" stroke-width="3"/><path d="M34 60h62M36 130h58" stroke="#F6C9A8" stroke-width="3"/></svg></div>
+    <div id="stickBox" style="display:none"><svg class="drop" width="220" height="60" viewBox="0 0 220 60" aria-hidden="true"><rect x="10" y="20" width="200" height="20" rx="10" fill="#F6D2A8" stroke="#C98B5E" stroke-width="2"/><text x="110" y="35" text-anchor="middle" font-family="Prompt" font-size="15" fill="#C2412F" id="stickNum"></text></svg></div>
+    <div style="font-size:21px;font-weight:500;color:var(--coral2)" id="shakeText"></div>
   </div>
-  <div class="scroll">
-    <div class="paper" style="text-align:center">
-      <div class="level" id="rLevel"></div>
-      <div style="font-size:13px;letter-spacing:1px;color:#A0524A;margin-top:10px">เซียมซีใบที่</div>
-      <div class="display" style="font-size:52px;font-weight:600;line-height:1.1;color:var(--red)" id="rNum"></div>
-      <h1 style="margin:6px 0 10px;font-size:21px" id="rTitle"></h1>
-      <p style="margin:0;font-size:15px;line-height:1.7;text-align:left" id="rYai"></p>
-      <div style="margin-top:12px;text-align:left;background:#FFE3D8;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6">
-        <b id="rTopicLabel"></b> <span id="rTopicText"></span>
+</section>
+
+<!-- ======== ผลเซียมซี ======== -->
+<style>
+  .say{position:absolute;right:14px;top:16px;max-width:46%;background:#fff;border-radius:18px;padding:8px 12px;font-size:14px;line-height:1.4;box-shadow:0 2px 8px rgba(59,35,64,.1)}
+  .ribbon{display:flex;justify-content:center;margin-top:-6px}
+  .ribbon span{background:var(--coral2);color:#fff;font-size:18px;font-weight:500;padding:6px 28px;border-radius:14px;box-shadow:0 3px 0 #8E2E22}
+  .numcard{display:flex;align-items:center;gap:14px;padding:14px 18px;background:linear-gradient(#FFF8EC,#FFEFD9);border:2px solid #F3D29A}
+  .bignum{font-size:56px;font-weight:600;color:var(--coral2);line-height:1}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;font-size:14px;line-height:1.5}
+  .row .tag{display:flex;align-items:center;gap:6px;font-weight:500;font-size:15px;border-radius:14px;padding:6px 10px}
+  .row.asked{border:2px solid var(--coral)}
+  .chip2{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:17px;background:#FFE7B8;font-weight:600;font-size:17px;padding:0 10px}
+</style>
+<section class="screen" id="s-result">
+  <div style="position:relative">
+    <div class="topbar"><button class="back" aria-label="กลับไปบ้านยาย" onclick="go('house')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2340" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+    <img class="bigimg" src="img/yai.webp" alt="ยายเรือน" style="background:#FFF1E6">
+    <div class="say" id="rSay">ได้คำทำนายแล้วจ้า หลานเอ๋ย</div>
+  </div>
+  <div class="ribbon"><span>คำทำนายเซียมซี</span></div>
+  <div class="pad" style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+    <div class="card numcard">
+      <svg width="54" height="70" viewBox="0 0 130 170" aria-hidden="true"><g stroke="#C98B5E" stroke-width="6" stroke-linecap="round"><path d="M45 30l-6-26M65 30V0M85 30l5-25"/></g><path d="M30 30h70l-8 135H38z" fill="#D64B3C"/></svg>
+      <div style="text-align:center"><div class="muted" style="font-size:13px">ใบที่</div><div class="bignum" id="rNum"></div></div>
+      <div style="flex:1;border-left:2px dashed #F3D29A;padding-left:14px">
+        <span class="pill" id="rLevel"></span>
+        <h1 style="font-size:19px;line-height:1.3;margin-top:4px" id="rTitle"></h1>
       </div>
     </div>
-
-    <div class="card" style="background:var(--wood2)">
-      <h2 style="margin:0 0 8px;font-size:17px;color:#D64B3C">ยายฝากไว้</h2>
-      <ul class="tips">
-        <li id="rAdvice"></li>
-        <li>สีมงคล: <span id="rColor"></span></li>
-      </ul>
+    <div class="card" style="padding:16px 18px;font-size:16px;line-height:1.7;text-align:center" id="rYai"></div>
+    <div class="muted" style="font-size:14px;text-align:center" id="rQ"></div>
+    <div class="rows" id="rRows"></div>
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500">สีมงคล <span class="pill" style="background:#FFE7B8;color:#6B4A10;font-size:15px" id="rColor"></span></div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:15px;font-weight:500">เลขมงคล <span id="rLucky" style="display:flex;gap:4px"></span></div>
     </div>
-
-    <details class="card" style="background:var(--wood3)">
-      <summary style="cursor:pointer;font-size:15px;color:#D64B3C;min-height:28px">ดูคำทำนายเรื่องอื่น ๆ ในใบนี้</summary>
-      <ul class="tips" style="margin-top:8px" id="rAll"></ul>
-    </details>
-
-    <div id="rActions" style="display:flex;flex-direction:column;gap:10px"></div>
-
-    <div class="footer-note">คำทำนายเพื่อความบันเทิงและกำลังใจ<br>เรื่องสำคัญในชีวิต ตัดสินใจด้วยใจและข้อมูลของหลานเองนะ</div>
+    <div class="card" style="padding:14px 18px;background:#FFF0EA">
+      <div style="font-weight:500;color:var(--coral2);margin-bottom:4px">ยายฝากไว้</div>
+      <div style="font-size:15px;line-height:1.6" id="rAdvice"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px" id="rActions"></div>
+    <button class="btn" onclick="go('house')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg> กลับไปบ้านยาย</button>
+    <div class="muted" style="font-size:12px;text-align:center;line-height:1.6">คำทำนายเพื่อความบันเทิงและกำลังใจ<br>เรื่องสำคัญในชีวิต ตัดสินใจด้วยใจและข้อมูลของหลานเองนะ</div>
   </div>
 </section>
 
-<!-- ========== ใบที่เก็บไว้ ========== -->
-<section class="screen night" id="s-coll">
-  <div class="scroll">
-    <h1 style="margin:8px 0 0;font-size:24px">ใบที่เก็บไว้</h1>
+<!-- ======== คำทำนายของฉัน / ที่เก็บไว้ ======== -->
+<style>
+  .li{display:flex;gap:12px;align-items:center;padding:12px;width:100%;text-align:left;cursor:pointer;border:none}
+  .num{width:50px;height:50px;border-radius:14px;background:var(--peach);color:var(--coral2);font-size:22px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .empty{padding:24px 18px;text-align:center;line-height:1.6}
+</style>
+<section class="screen" id="s-today">
+  <div class="pad" style="display:flex;flex-direction:column;gap:12px;padding-top:24px">
+    <h1 style="font-size:25px">คำทำนายของฉันวันนี้</h1>
+    <div style="display:flex;flex-direction:column;gap:10px" id="todayList"></div>
+  </div>
+</section>
+<section class="screen" id="s-coll">
+  <div class="pad" style="display:flex;flex-direction:column;gap:12px;padding-top:24px">
+    <h1 style="font-size:25px">ที่เก็บไว้</h1>
     <div class="muted" style="font-size:14px" id="collCount"></div>
     <div style="display:flex;flex-direction:column;gap:10px" id="collList"></div>
   </div>
-  <nav class="nav">
-    <button onclick="go('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/></svg>ซอย</button>
-    <button class="on" aria-current="page" onclick="go('coll')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="11" height="16" rx="2"/><path d="M18 6v14H8"/></svg>ใบที่เก็บไว้</button>
-  </nav>
 </section>
+
+<!-- ======== แถบเมนูล่าง ======== -->
+<style>
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:9;max-width:460px;margin:0 auto;background:#FFFDFB;border-radius:24px 24px 0 0;box-shadow:0 -4px 16px rgba(59,35,64,.08);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+  .nav button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted);min-height:54px;cursor:pointer;border-radius:16px}
+  .nav button.on{color:var(--coral2);background:#FFE9E1}
+</style>
+<nav class="nav" id="nav">
+  <button data-go="home" onclick="go('home')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg>ซอยพักใจ</button>
+  <button data-go="house" onclick="go('house')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="5" width="9" height="14" rx="2" transform="rotate(-8 8 12)"/><rect x="11" y="5" width="9" height="14" rx="2" transform="rotate(8 16 12)"/><path d="M15.6 10.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>ดูดวง</button>
+  <button data-go="today" onclick="go('today')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01"/></svg>คำทำนายของฉัน</button>
+  <button data-go="coll" onclick="go('coll')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4h10v17l-5-4-5 4z"/></svg>ที่เก็บไว้</button>
+</nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
 <script>
-/* ===== เนื้อหาเซียมซี 30 ใบ (แก้ไขได้ที่นี่) =====
-   [ใบที่, ระดับ, ชื่อใบ, ยายว่า, งาน, รัก, เงิน, บ้าน, ยายฝากไว้, สีมงคล] */
+{
 const STICKS = [
 [1,"ดีมาก","ตะวันโผล่พ้นขอบฟ้า","หลานเอ๋ย ช่วงที่รอคอยมานานกำลังจะผ่านไป แสงดี ๆ กำลังขึ้นตรงหน้า อะไรที่ทำไว้ดี ผลจะเริ่มเห็นแล้ว","มีคนเห็นความตั้งใจ โอกาสใหม่กำลังมา","มีคนใจดีเข้ามาใกล้ หรือคนเดิมอ่อนโยนขึ้น","คล่องตัวขึ้น ของที่รอจะได้รับมาถึงแล้ว","บรรยากาศอบอุ่น มีเรื่องให้ยิ้มด้วยกัน","ตื่นเช้ากว่าปกติสักวัน ออกไปรับแดดสักห้านาที","เหลืองทอง"],
 [2,"ดี","น้ำซึมบ่อทราย","ของดีไม่ได้มาทีเดียวหมด แต่ค่อย ๆ ซึมมาทีละน้อย ขยันสม่ำเสมอไว้ เดี๋ยวบ่อก็เต็มเอง","ก้าวหน้าช้าแต่มั่นคง ไม่ต้องเทียบกับใคร","ความรักโตจากเรื่องเล็ก ๆ ที่ทำให้กันทุกวัน","เก็บทีละนิดได้ผล เริ่มออมได้แล้ว","ทำเรื่องเล็ก ๆ ให้คนที่บ้าน เขาจำได้เสมอ","หยอดกระปุกวันนี้ เท่าไหร่ก็ได้","ฟ้า"],
@@ -263,198 +259,184 @@ const STICKS = [
 [30,"ดีมาก","ทองแท้ไม่กลัวไฟ","ของแท้ทนทุกการพิสูจน์ หลานผ่านอะไรมามาก ตอนนี้คนรอบตัวเห็นแล้วว่าหลานมีค่าแค่ไหน ช่วงนี้ทุกเรื่องเป็นใจ","ได้รับการยอมรับเต็มที่ เหมาะขอเรื่องสำคัญ","ความจริงใจชนะใจคนที่ใช่","มีรายได้ก้อนพิเศษ","ครอบครัวภูมิใจในตัวหลาน","เขียนจดหมายถึงตัวเองในอนาคตสักฉบับ","ทอง"]
 ];
 
-const TOPICS = [{k:4,label:"การงาน"},{k:5,label:"ความรัก"},{k:6,label:"การเงิน"},{k:7,label:"ครอบครัว"}];
+const TOPICS = [
+  {k:4,label:"การงาน",tint:"#EFE7FB",icon:'<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>',
+   qs:["งานตอนนี้เป็นยังไง?","ควรเปลี่ยนงานไหม?","หัวหน้าและเพื่อนร่วมงาน","โอกาสก้าวหน้าช่วงนี้","เรื่องอื่นเกี่ยวกับงาน"]},
+  {k:5,label:"ความรัก",tint:"#FFE4E8",icon:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+   qs:["ความรักตอนนี้เป็นยังไง?","เขาคิดยังไงกับเรา?","ควรไปต่อหรือพอแค่นี้?","เมื่อไหร่จะเจอคนที่ใช่?","เรื่องอื่นเกี่ยวกับความรัก"]},
+  {k:6,label:"การเงิน",tint:"#FFF1CC",icon:'<ellipse cx="12" cy="7" rx="6" ry="2.5"/><path d="M6 7v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7M6 11v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4"/>',
+   qs:["การเงินช่วงนี้เป็นยังไง?","ควรลงทุนหรือเก็บก่อน?","จะมีรายได้เพิ่มไหม?","เรื่องอื่นเกี่ยวกับเงิน"]},
+  {k:7,label:"ครอบครัว",tint:"#E4F3E8",icon:'<circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><path d="M3 19c0-3 2.2-5 5-5s5 2 5 5M11 19c0-3 2.2-5 5-5s5 2 5 5"/>',
+   qs:["ครอบครัวช่วงนี้เป็นยังไง?","เรื่องที่ค้างใจกับคนในบ้าน","ความสัมพันธ์กับพ่อแม่","เรื่องอื่นในบ้าน"]}
+];
 const LEVEL_STYLE = {"ดีมาก":"background:#D64B3C;color:#fff","ดี":"background:#2F7A55;color:#fff","กลาง":"background:#FFE6A8;color:#5C4210","เตือนใจ":"background:#6B4FA0;color:#fff"};
-const MOODS = [
-  {label:"เหนื่อย",color:"#C9D3F2",tag:"วันที่เหนื่อย ยายอยากชวนคุย",line:"\"เหนื่อยมาทั้งวันแล้ว มานั่งพักกับยายก่อนนะหลาน\""},
-  {label:"เศร้า",color:"#B9C8F5",tag:"วันที่เศร้า ยายอยากชวนคุย",line:"\"ไม่เป็นไรนะหลาน เศร้าได้ มาหายายก่อน\""},
-  {label:"เฉย ๆ",color:"#F6D9CF",tag:"แนะนำสำหรับวันนี้",line:"\"ใจเย็น ๆ หลานเอ๋ย มานั่งคุยกับยายก่อน\""},
-  {label:"ดี",color:"#C9E8D3",tag:"วันดี ๆ แบบนี้ ลองดูดวงกับยาย",line:"\"หน้าตาสดใสเชียว มาเสี่ยงเซียมซีกับยายหน่อยไหม\""},
-  {label:"สดใส",color:"#FFC94D",tag:"ใจสดใส ลองเสี่ยงเซียมซีกับยาย",line:"\"วันนี้ยิ้มแป้นเลยนะหลาน มา ๆ ยายเสี่ยงให้\""}
+const FACES = [
+  {label:"เหนื่อย",fill:"#D8CCF5",face:'<path d="M14 21h6M28 21h6" stroke="#4A3A6B" stroke-width="2.4" stroke-linecap="round"/><path d="M19 32h10" stroke="#4A3A6B" stroke-width="2.4" stroke-linecap="round"/>',tag:"วันที่เหนื่อย ยายอยากชวนคุย",line:"\"เหนื่อยมาทั้งวันแล้ว มานั่งพักกับยายก่อนนะหลาน\""},
+  {label:"เศร้า",fill:"#C4D5F7",face:'<circle cx="17" cy="21" r="2" fill="#2E4470"/><circle cx="31" cy="21" r="2" fill="#2E4470"/><path d="M18 33q6-5 12 0" stroke="#2E4470" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M36 24q2 4 0 6q-2-2 0-6z" fill="#6FA4E8"/>',tag:"วันที่เศร้า ยายอยากชวนคุย",line:"\"ไม่เป็นไรนะหลาน เศร้าได้ มาหายายก่อน\""},
+  {label:"เฉย ๆ",fill:"#FFC9BA",face:'<circle cx="17" cy="21" r="2" fill="#6B2E25"/><circle cx="31" cy="21" r="2" fill="#6B2E25"/><path d="M19 31q5 3 10 0" stroke="#6B2E25" stroke-width="2.4" fill="none" stroke-linecap="round"/>',tag:"แนะนำสำหรับวันนี้",line:"\"ใจเย็น ๆ หลานเอ๋ย มานั่งคุยกับยายก่อน\""},
+  {label:"ดี",fill:"#C9EBCF",face:'<path d="M13 22q4-4 8 0M27 22q4-4 8 0" stroke="#2C5A36" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M17 30q7 6 14 0" stroke="#2C5A36" stroke-width="2.4" fill="none" stroke-linecap="round"/>',tag:"วันดี ๆ แบบนี้ ลองดูดวงกับยาย",line:"\"หน้าตาสดใสเชียว มาเสี่ยงเซียมซีกับยายหน่อยไหม\""},
+  {label:"สดใส",fill:"#FFDD7A",face:'<path d="M13 21q4-4 8 0M27 21q4-4 8 0" stroke="#6B4A10" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M16 28h16q-2 8-8 8t-8-8z" fill="#6B4A10"/><path d="M40 8l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z" fill="#F2A900"/>',tag:"ใจสดใส ลองเสี่ยงเซียมซีกับยาย",line:"\"วันนี้ยิ้มแป้นเลยนะหลาน มา ๆ ยายเสี่ยงให้\""}
 ];
 const HOUSES = [
-  {name:"จันทร์",vibe:"พี่สาวปลอบใจ · ไพ่ทาโรต์",tint:"#D6DEFA"},
-  {name:"ทับทิม",vibe:"เจ๊แซ่บ · ดวงความรัก",tint:"#FFC6D9"},
-  {name:"มิว",vibe:"Gen Z · ดวงรายวัน",tint:"#C9E8D3"},
-  {name:"โบ้",vibe:"หมาเด็กขี้อ้อน · เพื่อนรู้ใจ",tint:"#FFE6A8"}
+  {name:"บ้านจันทร์",vibe:"พี่สาวปลอบใจ · ไพ่ทาโรต์",img:"img/chan.webp",alt:"จันทร์ สาวผมยาวกับไพ่ทาโรต์"},
+  {name:"บ้านทับทิม",vibe:"เจ๊แซ่บ · ดวงความรัก",img:"img/tubtim.webp",alt:"ทับทิม สาวแว่นกันแดดชุดชมพู"},
+  {name:"บ้านมิว",vibe:"Gen Z · ดวงรายวัน",img:"img/mew.webp",alt:"มิว สาวฮู้ดเขียวชูสองนิ้ว"},
+  {name:"บ้านโบ้",vibe:"หมาเด็กขี้อ้อน · เพื่อนรู้ใจ",img:"img/bo.webp",alt:"โบ้ หนุ่มฮู้ดเหลืองกับลูกหมา"}
 ];
 const THAI_DIGITS = "๐๑๒๓๔๕๖๗๘๙";
 const thaiNum = n => String(n).split("").map(d => THAI_DIGITS[+d]).join("");
 const TEST_MODE = new URLSearchParams(location.search).has("test");
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-/* ===== เก็บข้อมูลในเครื่อง (ห่อ try/catch เผื่อเบราว์เซอร์ไม่ให้ใช้) ===== */
 const mem = {};
-function load(key, fallback){ try{ const v = localStorage.getItem("soipakjai:"+key); return v ? JSON.parse(v) : (key in mem ? mem[key] : fallback); }catch(e){ return key in mem ? mem[key] : fallback; } }
+function load(key, fb){ try{ const v = localStorage.getItem("soipakjai:"+key); return v ? JSON.parse(v) : (key in mem ? mem[key] : fb); }catch(e){ return key in mem ? mem[key] : fb; } }
 function save(key, val){ mem[key] = val; try{ localStorage.setItem("soipakjai:"+key, JSON.stringify(val)); }catch(e){} }
 const todayKey = () => { const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
 
-const state = {
-  mood: load("mood", 2),
-  topic: 0,
-  draws: {date: todayKey(), byTopic: {}}, // ใบที่เสี่ยงวันนี้ แยกตามเรื่อง {topicIndex: n}
-  kept: load("kept", [])                   // [{n, date, topic}]
-};
-const d0 = load("draws", null);
+const state = { mood: load("mood", 2), topic: 0, q: 0, draws: {date: todayKey(), byTopic: {}}, kept: load("kept", []) };
+const d0 = load("draws2", null);
 if (d0 && d0.date === todayKey()) state.draws = d0;
 
-/* ===== หน้าจอ ===== */
 function go(id){
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("on"));
   document.getElementById("s-"+id).classList.add("on");
+  const navId = id === "result" || id === "shake" ? "house" : id;
+  document.querySelectorAll("#nav button").forEach(b => { const on = b.dataset.go === navId; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  document.getElementById("nav").style.display = id === "shake" ? "none" : "grid";
   window.scrollTo(0,0);
   if (id === "house") renderHouse();
+  if (id === "today") renderToday();
   if (id === "coll") renderColl();
 }
-function toast(msg){ const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("on"), 2200); }
+window.go = go;
+function toast(m){ const el = document.getElementById("toast"); el.textContent = m; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2200); }
 
 function renderHome(){
   const h = new Date().getHours();
-  document.getElementById("greet").textContent = h < 12 ? "สวัสดีตอนเช้าจ้า" : h < 17 ? "สวัสดีตอนบ่ายจ้า" : "สวัสดียามเย็นจ้า";
-  const box = document.getElementById("moods"); box.innerHTML = "";
-  MOODS.forEach((m, i) => {
-    const b = document.createElement("button");
-    b.className = "mood" + (state.mood === i ? " on" : "");
-    b.setAttribute("aria-pressed", state.mood === i);
-    b.innerHTML = `<span class="dot" style="background:${m.color}"></span><span>${m.label}</span>`;
-    b.onclick = () => { state.mood = i; save("mood", i); renderHome(); };
-    box.appendChild(b);
-  });
-  document.getElementById("moodTag").textContent = MOODS[state.mood].tag;
-  document.getElementById("yaiLine").textContent = MOODS[state.mood].line;
-  const hs = document.getElementById("houses"); hs.innerHTML = "";
-  HOUSES.forEach(x => {
-    const d = document.createElement("div"); d.className = "house";
-    d.innerHTML = `<span class="soon">เร็ว ๆ นี้</span>
-      <div style="width:40px;height:40px;border-radius:12px;background:${x.tint};display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B2340" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg></div>
-      <div class="display" style="font-size:16px">${x.name}</div>
-      <div class="muted" style="font-size:12px;line-height:1.4">${x.vibe}</div>`;
-    hs.appendChild(d);
-  });
+  const g = document.getElementById("greet");
+  g.textContent = (h < 12 ? "สวัสดีตอนเช้าจ้า" : h < 17 ? "สวัสดีตอนบ่ายจ้า" : "สวัสดียามเย็นจ้า") + (state.name ? " คุณ " + state.name : "");
+  document.getElementById("moods").innerHTML = FACES.map((f, i) =>
+    `<button class="mood${state.mood === i ? " on" : ""}" aria-pressed="${state.mood === i}" data-i="${i}"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="20" fill="${f.fill}"/><ellipse cx="14" cy="28" rx="3" ry="2" fill="#fff" opacity=".45"/><ellipse cx="34" cy="28" rx="3" ry="2" fill="#fff" opacity=".45"/>${f.face}</svg>${f.label}</button>`).join("");
+  document.querySelectorAll("#moods .mood").forEach(b => b.onclick = () => { state.mood = +b.dataset.i; save("mood", state.mood); renderHome(); });
+  document.getElementById("moodTag").textContent = FACES[state.mood].tag;
+  document.getElementById("yaiLine").textContent = FACES[state.mood].line;
+  document.getElementById("houses").innerHTML = HOUSES.map(x =>
+    `<div class="card house"><img src="${x.img}" alt="${x.alt}" loading="lazy"><span class="soon">เร็ว ๆ นี้</span><div style="padding:8px 12px 12px"><div style="font-size:17px;font-weight:500">${x.name}</div><div class="muted" style="font-size:12px;line-height:1.4">${x.vibe}</div></div></div>`).join("");
 }
 
 function renderHouse(){
   if (state.draws.date !== todayKey()) state.draws = {date: todayKey(), byTopic: {}};
-  const by = state.draws.byTopic;
-  const count = Object.keys(by).length;
+  const by = state.draws.byTopic, count = Object.keys(by).length;
   const thisDone = by[state.topic] != null && !TEST_MODE;
   const allDone = count >= TOPICS.length && !TEST_MODE;
   document.getElementById("yaiGreet").textContent = count
     ? "\"มาอีกแล้วเหรอหลาน ยายดีใจ วันนี้อยากถามเรื่องไหนเพิ่ม หรือจะนั่งจิบชากับยายเฉย ๆ ก็ได้\""
     : "\"มาแล้วเหรอหลาน นั่งก่อน ๆ ยายชงชาไว้แล้ว วันนี้มีเรื่องอะไรค้างอยู่ในใจ เล่าให้ยายฟังหน่อย\"";
+  document.getElementById("topics").innerHTML = TOPICS.map((t, i) =>
+    `<button class="topic${state.topic === i ? " on" : ""}" aria-pressed="${state.topic === i}" data-i="${i}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">${t.icon}</svg>${t.label}${by[i] != null ? " ✓" : ""}</button>`).join("");
+  document.querySelectorAll("#topics .topic").forEach(b => b.onclick = () => { state.topic = +b.dataset.i; state.q = 0; renderHouse(); });
   const note = document.getElementById("topicNote");
   note.style.display = thisDone ? "block" : "none";
   note.textContent = thisDone ? "\"เรื่อง" + TOPICS[state.topic].label + "ยายบอกไปแล้วนะหลาน ถามซ้ำยายก็ตอบเหมือนเดิมแหละ ลองถามเรื่องอื่นดูไหม\"" : "";
-  document.getElementById("askInputs").style.display = thisDone ? "none" : "block";
+  document.getElementById("askInputs").style.display = thisDone ? "none" : "flex";
   document.getElementById("doneBox").style.display = allDone ? "block" : "none";
   document.getElementById("shakeBtn").style.display = thisDone ? "none" : "flex";
   document.getElementById("todayBtn").style.display = thisDone ? "flex" : "none";
-  const tb = document.getElementById("topics"); tb.innerHTML = "";
-  TOPICS.forEach((tp, i) => {
-    const b = document.createElement("button");
-    b.className = "chip" + (state.topic === i ? " on" : "");
-    b.setAttribute("aria-pressed", state.topic === i);
-    b.textContent = tp.label + (by[i] != null ? " ✓" : "");
-    if (by[i] != null) b.setAttribute("aria-label", tp.label + " เสี่ยงแล้ววันนี้");
-    b.onclick = () => { state.topic = i; renderHouse(); };
-    tb.appendChild(b);
-  });
+  const t = TOPICS[state.topic];
+  document.getElementById("qTopic").textContent = "(" + t.label + ")";
+  document.getElementById("qs").innerHTML = t.qs.map((q, i) =>
+    `<button class="q${state.q === i ? " on" : ""}" aria-pressed="${state.q === i}" data-i="${i}"><span class="r" aria-hidden="true"></span>${q}</button>`).join("");
+  document.querySelectorAll("#qs .q").forEach(b => b.onclick = () => { state.q = +b.dataset.i; renderHouse(); });
+  document.getElementById("q").style.display = state.q === t.qs.length - 1 ? "block" : "none";
 }
 
 function startShake(){
   const n = 1 + Math.floor(Math.random() * STICKS.length);
-  const topic = state.topic;
-  state.draws.byTopic[topic] = n;
-  save("draws", state.draws);
+  const topic = state.topic, t = TOPICS[topic];
+  const own = document.getElementById("q").value.trim();
+  const qText = state.q === t.qs.length - 1 && own ? own.slice(0, 120) : t.qs[state.q];
+  state.draws.byTopic[topic] = {n, q: qText};
+  save("draws2", state.draws);
   go("shake");
   const tube = document.getElementById("tubeBox"), stick = document.getElementById("stickBox"), txt = document.getElementById("shakeText");
-  tube.style.display = "block"; stick.style.display = "none"; txt.textContent = "ตั้งจิตให้สงบ นึกถึงเรื่อง" + TOPICS[topic].label + "...";
+  tube.style.display = "block"; stick.style.display = "none"; txt.textContent = "ตั้งจิตให้สงบ นึกถึงเรื่อง" + t.label + "...";
   if (navigator.vibrate) { try{ navigator.vibrate([60,40,60,40,60]); }catch(e){} }
   setTimeout(() => { txt.textContent = "ไม้กำลังจะหล่น..."; }, 1100);
-  setTimeout(() => {
-    tube.style.display = "none"; stick.style.display = "block";
-    document.getElementById("stickNum").textContent = "ใบที่ " + thaiNum(n);
-    txt.textContent = "ได้ใบที่ " + thaiNum(n) + " หลานเอ๋ย";
-  }, 2200);
-  setTimeout(() => showResult(n, topic), 3400);
+  setTimeout(() => { tube.style.display = "none"; stick.style.display = "block"; document.getElementById("stickNum").textContent = "ใบที่ " + thaiNum(n); txt.textContent = "ได้ใบที่ " + thaiNum(n) + " หลานเอ๋ย"; }, 2200);
+  setTimeout(() => showResult(n, topic, qText), 3400);
 }
+window.startShake = startShake;
 
-function showResult(n, topicIdx){
-  const s = STICKS[n-1];
-  const tp = TOPICS[topicIdx == null ? state.topic : topicIdx];
-  document.getElementById("rTopic").textContent = "ยายเรือน · เรื่อง" + tp.label;
+function lucky(n, date){ let h = 7; for (const c of date + "|" + n) h = (h * 31 + c.charCodeAt(0)) % 1000003; return String(h % 1000).padStart(3, "0").split(""); }
+
+function showResult(n, topicIdx, qText){
+  const s = STICKS[n-1], tp = TOPICS[topicIdx];
   const lv = document.getElementById("rLevel"); lv.textContent = s[1]; lv.style.cssText = LEVEL_STYLE[s[1]];
   document.getElementById("rNum").textContent = thaiNum(s[0]);
   document.getElementById("rTitle").textContent = s[2];
   document.getElementById("rYai").textContent = s[3];
-  document.getElementById("rTopicLabel").textContent = "เรื่อง" + tp.label + ":";
-  document.getElementById("rTopicText").textContent = s[tp.k];
-  document.getElementById("rAdvice").textContent = s[8];
+  document.getElementById("rQ").textContent = qText ? "หลานถามว่า: " + qText : "";
+  document.getElementById("rSay").textContent = s[1] === "เตือนใจ" ? "ใบนี้ยายมีเรื่องเตือน ฟังยายหน่อยนะหลาน" : "ได้คำทำนายแล้วจ้า หลานเอ๋ย";
+  const order = [topicIdx, ...TOPICS.map((_, i) => i).filter(i => i !== topicIdx)];
+  document.getElementById("rRows").innerHTML = order.map(i => { const t = TOPICS[i];
+    return `<div class="card row${i === topicIdx ? " asked" : ""}"><span class="tag" style="background:${t.tint}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">${t.icon}</svg>${t.label}</span><span>${esc(s[t.k])}</span></div>`; }).join("");
   document.getElementById("rColor").textContent = s[9];
-  document.getElementById("rAll").innerHTML = TOPICS.map(x => `<li><b>${x.label}:</b> ${s[x.k]}</li>`).join("");
-
+  document.getElementById("rLucky").innerHTML = lucky(n, todayKey()).map(d => `<span class="chip2">${d}</span>`).join("");
+  document.getElementById("rAdvice").textContent = s[8];
   const act = document.getElementById("rActions"); act.innerHTML = "";
-  const isKept = state.kept.some(k => k.n === n && k.date === todayKey() && k.topic === topicIdx);
+  const keep = document.createElement("button"); keep.className = "btn btn-soft";
   if (s[1] === "เตือนใจ") {
-    const b = document.createElement("button"); b.className = "btn btn-amber"; b.textContent = "ฝากใบไว้กับยาย";
-    b.onclick = () => {
-      document.getElementById("rYai").textContent = "ยายเก็บใบนี้ไว้ให้แล้วนะหลาน ไม่ต้องแบกกลับบ้าน เอาแค่คำเตือนไปใช้ก็พอ วันนี้ทำให้ดีที่สุด แล้วพรุ่งนี้ค่อยมาหายายใหม่";
-      b.disabled = true; b.textContent = "ยายเก็บไว้ให้แล้ว"; toast("ฝากใบไว้กับยายแล้ว");
-    };
-    act.appendChild(b);
+    keep.textContent = "ฝากใบไว้กับยาย";
+    keep.onclick = () => { document.getElementById("rYai").textContent = "ยายเก็บใบนี้ไว้ให้แล้วนะหลาน ไม่ต้องแบกกลับบ้าน เอาแค่คำเตือนไปใช้ก็พอ วันนี้ทำให้ดีที่สุด แล้วพรุ่งนี้ค่อยมาหายายใหม่"; keep.disabled = true; keep.textContent = "ยายเก็บไว้ให้แล้ว"; toast("ฝากใบไว้กับยายแล้ว"); };
   } else {
-    const b = document.createElement("button"); b.className = "btn btn-amber";
-    b.textContent = isKept ? "เก็บใบนี้แล้ว" : "เก็บใบนี้กลับบ้าน"; b.disabled = isKept;
-    b.onclick = () => {
-      state.kept.unshift({n, date: todayKey(), topic: topicIdx}); save("kept", state.kept);
-      b.disabled = true; b.textContent = "เก็บใบนี้แล้ว"; toast("เก็บไว้ในใบที่เก็บไว้แล้ว");
-    };
-    act.appendChild(b);
+    const kept = state.kept.some(k => k.n === n && k.date === todayKey() && k.topic === topicIdx);
+    keep.textContent = kept ? "เก็บไว้แล้ว" : "เก็บไว้ในที่เก็บไว้"; keep.disabled = kept;
+    keep.onclick = () => { state.kept.unshift({n, date: todayKey(), topic: topicIdx, q: qText}); save("kept", state.kept); keep.disabled = true; keep.textContent = "เก็บไว้แล้ว"; toast("เก็บไว้ในที่เก็บไว้แล้ว"); };
   }
-  const share = document.createElement("button"); share.className = "btn btn-ghost"; share.textContent = "แชร์ให้เพื่อน";
+  const share = document.createElement("button"); share.className = "btn btn-soft"; share.textContent = "แชร์ให้เพื่อน";
   share.onclick = async () => {
     const text = `เซียมซียายเรือน ใบที่ ${thaiNum(s[0])} "${s[2]}"\n${s[3]}\n\nแวะมาพักใจที่ซอยพักใจ`;
     try{
-      if (navigator.share) await navigator.share({title:"ซอยพักใจ", text, url: location.href.split("?")[0]});
+      if (window.liff && liff.isApiAvailable && liff.isApiAvailable("shareTargetPicker")) await liff.shareTargetPicker([{type:"text", text: text + "\nhttps://liff.line.me/" + LIFF_ID}]);
+      else if (navigator.share) await navigator.share({title:"ซอยพักใจ", text});
       else { await navigator.clipboard.writeText(text); toast("คัดลอกข้อความแล้ว"); }
     }catch(e){}
   };
-  act.appendChild(share);
-  if (TEST_MODE) {
-    const again = document.createElement("button"); again.className = "btn btn-ghost"; again.textContent = "โหมดทดสอบ: เขย่าใหม่";
-    again.onclick = () => go("house"); act.appendChild(again);
-  }
+  act.append(keep, share);
+  if (TEST_MODE) { const again = document.createElement("button"); again.className = "btn btn-soft"; again.style.gridColumn = "1 / -1"; again.textContent = "โหมดทดสอบ: เขย่าใหม่"; again.onclick = () => go("house"); act.append(again); }
   go("result");
 }
+window.showResult = showResult;
 
+function listItem(n, topicIdx, sub, onclick){
+  const s = STICKS[n-1];
+  const b = document.createElement("button"); b.className = "card li";
+  b.innerHTML = `<span class="num">${thaiNum(s[0])}</span><span><span style="font-size:16px;font-weight:500;display:block">${esc(s[2])}</span><span class="muted" style="font-size:13px">${esc(sub)}</span></span>`;
+  b.onclick = onclick; return b;
+}
+function renderToday(){
+  const box = document.getElementById("todayList"); box.innerHTML = "";
+  const by = state.draws.date === todayKey() ? state.draws.byTopic : {};
+  const keys = Object.keys(by);
+  if (!keys.length) { box.innerHTML = '<div class="card empty">วันนี้ยังไม่ได้เสี่ยงเซียมซีเลย<br><span class="muted">แวะบ้านยายเรือนแล้วถามเรื่องที่อยู่ในใจดูนะ</span></div>'; return; }
+  keys.forEach(k => { const d = by[k], i = +k; box.append(listItem(d.n, i, "เรื่อง" + TOPICS[i].label + " · " + STICKS[d.n-1][1], () => showResult(d.n, i, d.q))); });
+}
 function renderColl(){
-  const list = document.getElementById("collList"); list.innerHTML = "";
-  document.getElementById("collCount").textContent = state.kept.length
-    ? `เก็บไว้ ${state.kept.length} ใบ จากทั้งหมด 30 ใบ`
-    : "ยังไม่มีใบที่เก็บไว้ ลองไปเสี่ยงเซียมซีที่บ้านยายเรือนดูนะ";
-  state.kept.forEach(k => {
-    const s = STICKS[k.n-1];
-    const b = document.createElement("button"); b.className = "coll-item";
-    b.innerHTML = `<span class="num">${thaiNum(s[0])}</span><span><span class="display" style="font-size:16px;display:block">${s[2]}</span><span class="muted" style="font-size:12px">${s[1]} · เรื่อง${TOPICS[k.topic ?? 0].label} · ${k.date}</span></span>`;
-    b.onclick = () => showResult(k.n, k.topic ?? 0);
-    list.appendChild(b);
-  });
+  const box = document.getElementById("collList"); box.innerHTML = "";
+  document.getElementById("collCount").textContent = state.kept.length ? `เก็บไว้ ${state.kept.length} ใบ จากทั้งหมด 30 ใบ` : "";
+  if (!state.kept.length) { box.innerHTML = '<div class="card empty">ยังไม่มีใบที่เก็บไว้<br><span class="muted">ได้ใบที่ชอบเมื่อไหร่ กดเก็บไว้ได้เลย</span></div>'; return; }
+  state.kept.forEach(k => { const i = k.topic ?? 0; box.append(listItem(k.n, i, "เรื่อง" + TOPICS[i].label + " · " + k.date, () => showResult(k.n, i, k.q))); });
 }
 
 renderHome();
 
-/* ===== เชื่อม LINE (LIFF) =====
-   ใส่ LIFF ID ที่ได้จาก LINE Developers ตรงนี้ เช่น "2001234567-AbCdEfGh"
-   ถ้าเว้นว่างไว้ แอพก็ยังใช้งานได้ปกติ แค่ไม่ดึงชื่อจาก LINE */
+/* ===== เชื่อม LINE (LIFF) ===== */
 const LIFF_ID = "2013039614-cG3nca9e";
-if (LIFF_ID && window.liff) {
+if (window.liff) {
   liff.init({ liffId: LIFF_ID }).then(() => {
-    if (liff.isLoggedIn()) {
-      liff.getProfile().then(p => {
-        const name = (p.displayName || "").slice(0, 20);
-        if (name) document.getElementById("greet").textContent += " คุณ" + name;
-      }).catch(() => {});
-    }
+    if (liff.isLoggedIn()) liff.getProfile().then(p => { state.name = (p.displayName || "").slice(0, 20); renderHome(); }).catch(() => {});
   }).catch(() => {});
+}
 }
 </script>
 </body>
